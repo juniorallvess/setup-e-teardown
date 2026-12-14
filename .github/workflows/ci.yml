@@ -1,0 +1,19 @@
+name: CI - Biblioteca (self-hosted)
+on:
+  push:
+    branches: [main]
+jobs:
+  api:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npx playwright test --project=api
+  e2e:
+    needs: api
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm ci
+      - run: npx playwright install chromium
+      - run: npx playwright test --project=e2e

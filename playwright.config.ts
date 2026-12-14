@@ -34,6 +34,20 @@ export default defineConfig({
 
   /* Configure projects for major browsers */
   projects: [
+    /* Testes de API (não abrem navegador) */
+    {
+      name: 'api',
+      testDir: './test/api',
+      testIgnore: '**/e2e/**',
+    },
+
+    /* Testes e2e: setup via API + tela + teardown via API */
+    {
+      name: 'e2e',
+      testDir: './test/api/e2e',
+      use: { ...devices['Desktop Chrome'] },
+    },
+
     {
       name: 'chromium',
       use: { ...devices['Desktop Chrome'] },
